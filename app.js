@@ -130,11 +130,11 @@
   }
 
   function vSponsors(d) {
-    var s = d.sponsors, has = (s.items || []).length;
+    var s = d.sponsors, items = (s.items || []).filter(function (x) { return x && x.name; }), has = items.length;
     var pk = (s.packages || []).map(function (k) { return '<article class="card"><h3>' + esc(k.title) + '</h3><p>' + esc(k.desc) + '</p>' + contactLink("Start a conversation", k.topic, "ghost") + '</article>'; }).join("");
     var wall;
     if (has) {
-      wall = '<div class="slots">' + s.items.map(function (it) {
+      wall = '<div class="slots">' + items.map(function (it) {
         var inner = it.logo ? '<img src="' + blob(it.logo) + '" alt="' + esc(it.name) + '" loading="lazy" decoding="async">' : esc(it.name);
         var u = safeUrl(it.url);
         return '<div class="slot filled">' + (u ? '<a href="' + esc(u) + '" rel="noopener">' + inner + '</a>' : '<span>' + inner + '</span>') + '</div>';
@@ -150,16 +150,18 @@
 
   function vMedia(d) {
     var m = d.media, gal;
-    if ((m.gallery || []).length) {
-      gal = m.gallery.map(function (g) {
+    var gItems = (m.gallery || []).filter(function (g) { return g && g.photo; });
+    var pItems = (m.press || []).filter(function (x) { return x && x.title; });
+    if (gItems.length) {
+      gal = gItems.map(function (g) {
         return '<figure class="tile" style="margin:0">' + (g.photo ? '<img src="' + blob(g.photo) + '" alt="' + esc(g.caption || "Foundation photo") + '" loading="lazy" decoding="async">' : "") + (g.caption ? '<figcaption class="cap">' + esc(g.caption) + '</figcaption>' : "") + '</figure>';
       }).join("");
     } else {
       gal = (m.placeholders || []).map(function (t) { return '<div class="tile"><b>' + esc(t.title) + '</b><span>' + esc(t.text) + '</span></div>'; }).join("");
     }
     var press;
-    if ((m.press || []).length) {
-      press = '<div class="grid g2">' + m.press.map(function (p) {
+    if (pItems.length) {
+      press = '<div class="grid g2">' + pItems.map(function (p) {
         var u = safeUrl(p.url);
         return '<article class="card">' + (p.source ? '<span class="tag">' + esc(p.source) + '</span>' : "") + '<h3>' + esc(p.title) + '</h3>' + (p.date ? '<p>' + esc(p.date) + '</p>' : "") + (u ? '<a href="' + esc(u) + '" rel="noopener">Read the story</a>' : "") + '</article>';
       }).join("") + '</div>';
