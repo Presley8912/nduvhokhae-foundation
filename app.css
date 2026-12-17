@@ -282,3 +282,13 @@ textarea{min-height:9rem;resize:vertical}
 .prose{max-width:46rem}.prose h2{font-size:1.25rem;margin:1.75rem 0 .4rem}.prose p{margin:.4rem 0}
 .check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;line-height:1.45}.check input{width:1.15rem;height:1.15rem;margin-top:.2rem;flex:none}
 .legal a{color:inherit;text-decoration:underline}
+
+.page-title{font-size:clamp(1.8rem,4vw,2.6rem)}
+.social{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.site-footer .social{flex-direction:row}
+.social a{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line);background:var(--surface,transparent);color:var(--green,var(--fg));transition:transform .15s,background .15s,color .15s}
+.social a:hover,.social a:focus-visible{background:var(--green,#143411);color:#fff;transform:translateY(-2px)}
+.follow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--plum);margin:1.6rem 0 0;font-family:var(--font-body);font-weight:600}
+.site-footer .social{margin-top:1rem;gap:.45rem}
+.site-footer .social a{width:2.2rem;height:2.2rem}
+.site-footer .social svg{width:17px;height:17px}
