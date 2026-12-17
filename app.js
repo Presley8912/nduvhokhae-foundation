@@ -103,7 +103,7 @@
   }
 
   function statement(label, o) {
-    return '<article class="card"><p class="eyebrow">' + esc(label) + '</p><h2 style="font-size:1.7rem">' + esc(o.heading) + '</h2><p class="statement">' + esc(o.statement) + '</p><p>' + esc(o.text) + '</p></article>';
+    return '<article class="card"><p class="eyebrow">' + esc(label) + '</p><h2>' + esc(o.heading) + '</h2><p class="statement">' + esc(o.statement) + '</p><p>' + esc(o.text) + '</p></article>';
   }
   function vAbout(d) {
     var a = d.about, reg = d.org.registration ? '<li><b>Company registration number</b><span>' + esc(d.org.registration) + '</span></li>' : "";
